@@ -1,0 +1,8 @@
+{
+  "name": "Sakura Archive",
+  "description": "Galería visual estilo Pinterest dedicada a la historia de Japón: arte, fotografía histórica, gastronomía tradicional e infraestructuras emblemáticas con contexto histórico y enlaces de investigación.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --washi-canvas: #faf5f0;
+    --washi-surface: #f3eae2;
+    --sakura-tint: #f9e6ea;
+    --sakura-blush: #efc8d1;
+    --sakura-accent: #b8506b;
+    --sakura-accent-hover: #9c3f57;
+    --cedar-brown: #5c4033;
+    --walnut-ink: #36241c;
+    --muted-walnut: #7c6256;
+    --hairline-wood: #e4d5cb;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--washi-canvas);
+    color: var(--walnut-ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Pinterest-inspired responsive masonry columns */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1280px) {
+  .masonry-grid {
+    column-count: 4;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.75rem;
+}
+
+/* Subtle petal float animation respecting reduced motion */
+@keyframes sakuraDrift {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+.sakura-drift {
+  animation: sakuraDrift 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sakura-drift {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
